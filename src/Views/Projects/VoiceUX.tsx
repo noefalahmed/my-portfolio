@@ -50,7 +50,7 @@ const ROLEPLAY_CARDS = [
 const DESIGN_W = 886
 const DESIGN_H = 760
 
-const ScenarioStackedCards: React.FC = () => {
+export const ScenarioStackedCards: React.FC = () => {
     const containerRef = useRef<HTMLDivElement>(null)
     const [scale, setScale] = useState(1)
     const [hovered, setHovered] = useState<string | null>(null)

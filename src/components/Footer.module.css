@@ -1,9 +1,9 @@
 .footer{
 
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 64px;
+    gap: 32px;
     place-content: center;
     width: 100%;
     padding: 24px 24px 0px;
@@ -51,6 +51,24 @@
         display: none;
     }
 }
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.cornerIcon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.cornerIcon:hover {
+  opacity: 1;
+}
+
 .navButton {
   color: #d8d8d8;
   text-decoration: none;

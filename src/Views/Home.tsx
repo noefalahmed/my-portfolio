@@ -346,6 +346,24 @@ useEffect(() => {
     return () => observers.forEach(o => o.disconnect())
   }, [])
 
+  function handleCardMouseMove(e: React.MouseEvent<HTMLAnchorElement>) {
+    const card = e.currentTarget
+    const img = card.querySelector('img') as HTMLImageElement | null
+    if (!img) return
+    const rect = card.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width * 2 - 1
+    const ny = (e.clientY - rect.top) / rect.height * 2 - 1
+    img.style.transition = 'transform 0.1s ease-out'
+    img.style.transform = `translate(${nx * 10}px, ${ny * 10}px)`
+  }
+
+  function handleCardMouseLeave(e: React.MouseEvent<HTMLAnchorElement>) {
+    const img = e.currentTarget.querySelector('img') as HTMLImageElement | null
+    if (!img) return
+    img.style.transition = 'transform 0.5s ease-out'
+    img.style.transform = 'translate(0px, 0px)'
+  }
+
   return (
     <div className={styles.pageWrapper}>
       {/* Navigation
@@ -428,7 +446,7 @@ useEffect(() => {
                   <p className={styles.tagline} style={{ textAlign: 'left' }}>Systems Thinking</p>
                 </span>
               </div>
-              <div className={styles.buttonsection}>
+              <div className={`${styles.buttonsection} ${styles.animateItem} ${styles.animateDelay5}`}>
                 <AiSearch />
                 <button className={styles.outlinedButton}
                   onClick={() => window.open("https://www.linkedin.com/in/noefalahmed", "_blank")}>
@@ -445,7 +463,7 @@ useEffect(() => {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>Featured Work</h2>
             <div className={styles.projectsGrid}>
-              <a href="/speech-coach"    ref={proj1Ref} className={styles.projectCard}>
+              <a href="/speech-coach"    ref={proj1Ref} className={styles.projectCard} onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <p className={styles.projectCaption}>CORNELL UNIVERSITY</p>
                 <div className={styles.projectImageWrapper}>
                   <img src="./assets/proj0.png" alt="Speech Coach" className={`${styles.projectImage} ${proj1ImgVisible ? styles.projectImageVisible : ""}`} />
@@ -454,7 +472,7 @@ useEffect(() => {
                   <span className={styles.projectTitle}>i built a speech-enabled leadership coach for {proj1Text}{proj1Text.length > 0 && (proj1Done ? <span className={styles.cursorFade} /> : <span className={styles.cursor} />)}</span>
                 </div>
               </a>
-              <a href="/design-thinking" ref={proj2Ref} className={styles.projectCard}>
+              <a href="/design-thinking" ref={proj2Ref} className={styles.projectCard} onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <p className={styles.projectCaption}>UPLAND SOFTWARE</p>
                 <div className={styles.projectImageWrapper}>
                   <img src="./assets/proj3.png" alt="Design Thinking" className={`${styles.projectImage} ${proj2ImgVisible ? styles.projectImageVisible : ""}`} />
@@ -463,7 +481,7 @@ useEffect(() => {
                   <span className={styles.projectTitle}>i redesigned a Dashboard for {proj2Text}{proj2Text.length > 0 && (proj2Done ? <span className={styles.cursorFade} /> : <span className={styles.cursor} />)}</span>
                 </div>
               </a>
-              <a href="/design-systems"  ref={proj3Ref} className={styles.projectCard}>
+              <a href="/design-systems"  ref={proj3Ref} className={styles.projectCard} onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <p className={styles.projectCaption}>EAT SLEEP REPEAT</p>
                 <div className={styles.projectImageWrapper}>
                   <img src="./assets/proj2.png" alt="Data Analytics" className={`${styles.projectImage} ${proj3ImgVisible ? styles.projectImageVisible : ""}`} />
@@ -472,7 +490,7 @@ useEffect(() => {
                   <span className={styles.projectTitle}>i created a Design System for a {proj3Text}{proj3Text.length > 0 && (proj3Done ? <span className={styles.cursorFade} /> : <span className={styles.cursor} />)}</span>
                 </div>
               </a>
-              <a href="/accessibility"   ref={proj4Ref} className={styles.projectCard}>
+              <a href="/accessibility"   ref={proj4Ref} className={styles.projectCard} onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <p className={styles.projectCaption}>UPLAND SOFTWARE</p>
                 <div className={styles.projectImageWrapper}>
                   <img src="./assets/proj1.png" alt="Project Management" className={`${styles.projectImage} ${proj4ImgVisible ? styles.projectImageVisible : ""}`} />
@@ -485,7 +503,33 @@ useEffect(() => {
           </section>
         </div>
 
-        {/* Desktop Slide 3: About */}
+        {/* Desktop Slide 3: Visual Explorations */}
+        <div className={styles.homeSlideScroll}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Visual Explorations</h2>
+            <div className={styles.projectsGridSquare}>
+              <a href="/ghost-stories" className={`${styles.projectCard} ${styles.projectCardSquare}`} onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
+                <div className={styles.projectImageWrapper}>
+                  <img src="/assets/gs-1.png" alt="Ghost Stories" className={`${styles.projectImage} ${styles.projectImageVisible}`}
+                    style={{ objectFit: 'cover', padding: '15%' }} />
+                </div>
+                <div className={styles.projectBottom}>
+                  <span className={styles.projectTitle}>Ghost Stories</span>
+                </div>
+              </a>
+              <a href="/miscellaneous" className={`${styles.projectCard} ${styles.projectCardSquare}`}>
+                <div className={styles.projectImageWrapper}>
+                  <div className={styles.projectImagePlaceholder} />
+                </div>
+                <div className={styles.projectBottom}>
+                  <span className={styles.projectTitle}>Miscellaneous</span>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        {/* Desktop Slide 4: About */}
         <div className={styles.homeSlide} style={{ alignItems: 'stretch', overflow: 'hidden' }}>
           <section className={styles.section} style={{ width: '100%', height: '100%', overflow: 'auto', display: 'flex', alignItems: 'center' }}>
             <div ref={aboutRef} className={styles.about}>
@@ -497,10 +541,10 @@ useEffect(() => {
               <p className={styles.aboutdescription}>
                 Hi Reader,
                         <br></br><br></br>
-                        I'm a Design Engineer from 🇵🇰 Pakistan on a mission 🚀 to design experiences that impact people's lives. I've studied computer science, researched on AI, and designed various web and mobile products.
+                        I'm a Product Designer/Engineer from 🇵🇰 Pakistan on a mission 🚀 to design experiences that impact people's lives. I've studied computer science, researched on AI, and designed various web and mobile products.
                         <br></br><br></br>
                         I work methodically. There are scales, guides, and procedures I live by to produce outcomes of the highest standards. I make sure I'm constantly in practice as not just a design-thinker but also a design-doer.
-                        <br></br><br></br>I'm currently building voice / speech enabled systems that solve for human-centered pain points. Oh, and I'm currently researching across Human-AI Interaction, Computer Mediated Communication, and Cognitive Performance at Cornell University.
+                        <br></br><br></br>I'm currently designing for AI and Voice UX.
                         <br></br><br></br>
                 <span className={styles.signature}>
                   {typedText}
@@ -557,7 +601,7 @@ useEffect(() => {
           <p className={styles.mobileAboutText}>
             Hi Reader,
             <br/><br/>
-            I'm a Design Engineer from 🇵🇰 Pakistan on a mission 🚀 to design experiences that impact people's lives. I've studied computer science, researched on AI, and designed various web and mobile products.
+            I'm a Product Designer/Engineer from 🇵🇰 Pakistan on a mission 🚀 to design experiences that impact people's lives. I've studied computer science, researched on AI, and designed various web and mobile products.
             <br/><br/>
             I work methodically. There are scales, guides, and procedures I live by to produce outcomes of the highest standards. I make sure I'm constantly in practice as not just a design-thinker but also a design-doer.
             <br/><br/>

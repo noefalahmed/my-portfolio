@@ -3,7 +3,7 @@
     width: 100%;
     border-radius: 10px;
     overflow: hidden;
-    background: radial-gradient(ellipse at 75% 15%, #F0C8C8 0%, #F8ECEC 45%, #EDE9E4 100%);
+    background: transparent;
     padding: 60px 6% 80px;
     margin-top: 24px;
 }

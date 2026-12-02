@@ -7,6 +7,7 @@ import ConversationShowcase from '../../components/ConversationShowcase'
 import ArchitectureDiagram from '../../components/ArchitectureDiagram'
 import AsteriskDiagram from '../../components/AsteriskDiagram'
 import Footer from '../../components/Footer'
+import { ScenarioStackedCards } from './VoiceUX'
 
 const IpadVideoPlayer: React.FC<{ src: string }> = ({ src }) => {
     const videoRef = useRef<HTMLVideoElement>(null)
@@ -82,7 +83,9 @@ const accordionItems = [
                 <h1 className={styles.sh1}>Designing the Roleplayers</h1>
                 <AsteriskDiagram />
                 <p className={styles.p1}>A convincing roleplayer is a whole person, not just a prompt with a name on it. Every week we refined what that meant, layering in what each character needed to feel distinct and believable.<br /><br />The most important layer was the hidden truth, a backstory the student never sees but always feels. A teammate missing deadlines is quietly dealing with family stress they never mentioned. A professor who seems dismissive assumes their team always knows what they want. The hidden truth is what gives the character their behaviour and what gives the conversation its tension. It also scales with difficulty. In a supportive scenario the character takes ownership sooner and meets the student part of the way. In a challenging one the hidden truth stays buried. The student has to earn it.</p>
-                <img data-zoom src="./assets/sc-scenarios.png" className={`${styles.image} ${styles['image-dynamic']}`} />
+                <div className={`${styles.image} ${styles['image-dynamic']}`} style={{ aspectRatio: '886/760', overflow: 'hidden', borderRadius: 8 }}>
+                    <ScenarioStackedCards />
+                </div>
                 <p className={styles.p1}>The scenarios split into two categories: peer-to-peer and peer-to-authority. Giving hard feedback to a teammate is a different skill from pushing back on a professor who doesn't think your concern is valid. Each scenario is distinct enough to stand on its own, and difficult enough that it doesn't feel like a warmup.</p>
                 <h1 className={styles.sh1}>Designing the conversation</h1>
                 <img data-zoom src="./assets/sc-service-blueprint.png" className={`${styles.image} ${styles['image-dynamic']}`} />
@@ -109,16 +112,26 @@ const accordionItems = [
                 <h1 className={styles.sh1}>Designing the feedback</h1>
                 <img data-zoom src="./assets/sc-sbi.png" className={`${styles.image} ${styles['image-dynamic']}`} />
                 <p className={styles.p1}>Cornell came to the project with the SBI framework (Situation, Behavior, Impact), a widely recognized model for delivering effective feedback. It was a simple guide for students to structure their delivery. So, I wanted to highlight its presence in the system, especially when they delivered feedback effectively through SBI.</p>
-                <img data-zoom src="./assets/sc-sbi2.png" className={`${styles.image} ${styles['image-dynamic']}`} />
+                <video
+                    src="./assets/sc-walkthrough.mov"
+                    className={`${styles.image} ${styles['image-dynamic']}`}
+                    autoPlay muted playsInline
+                    style={{ borderRadius: 8 }}
+                    onLoadedMetadata={e => { e.currentTarget.currentTime = 88 }}
+                    onEnded={e => { e.currentTarget.currentTime = 88; e.currentTarget.play() }}
+                />
                 <p className={styles.p1} style={{ marginBottom: '12px' }}>After the conversation ends, the feedback moves through a deliberate arc — emotional first, then analytical, then actionable.</p>
-                <p className={styles.p1} style={{ marginBottom: '12px' }}>We focused on making sense of the recorded transcript in ways that would inspire the user to read it and explore what just happened. The same AI that just played your teammate or professor shifts register and debriefs you, giving a summary of what happened and the general feel of the conversation. It is deliberately unstructured. After the GPT to ElevenLabs move, each agent got its own voice, so the debrief no longer sounded like the person you were just arguing with. User testing showed that students needed a clear affordance to know where they were in the experience. A distinct voice was the simplest signal that the conversation was over and the reflection had begun. Then comes the full breakdown:</p>
                 <p className={styles.p1} style={{ marginBottom: '32px' }}>1. Summary — An overall score and general comments that describe it.<br />2. Scores — A full breakdown of subcategories related to the SBI structure.<br />3. Strengths — Moments where your feedback delivery was great.<br />4. Weaknesses — Moments that fell short of the SBI structure.<br />5. Considerations — Alternatives to replace in your next delivery.</p>
-                <IpadVideoPlayer src="./assets/sc-feedback-demo.mp4" />
                 <p className={styles.p1}>The hardest design decision wasn't the layout. It was figuring out how to make feedback actually land — and that was a shared problem. The lead researcher was focused on what the feedback said and whether it was hitting the right notes. I was focused on how it was experienced — what the student saw, heard, and read, and whether any of it actually stuck. Together we kept coming back to the same questions: how do we make this memorable, actionable, quantifiable?</p>
             </div>
             <br /><br />
             <div className={styles.subsection}>
                 <h1 className={styles.sh1}>Building the experience</h1>
+                <video
+                    src="./assets/sc-anims.mp4"
+                    className={`${styles.image} ${styles['image-dynamic']}`}
+                    autoPlay muted loop playsInline
+                />
                 <div className={styles.sub1section}>
                     <div className={styles.sub2section}>
                         <h2 className={styles.sh2}>Rapid Prototyping</h2>
@@ -129,14 +142,6 @@ const accordionItems = [
                     <div className={styles.sub2section}>
                         <h2 className={styles.sh2}>Microinteractions</h2>
                         <video
-                    src="./assets/sc-anims.mp4"
-                    className={`${styles.image} ${styles['image-dynamic']}`}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                />
-                        <video
                     src="./assets/microanim.mov"
                     className={`${styles.image} ${styles['image-dynamic']}`}
                     autoPlay
@@ -146,13 +151,7 @@ const accordionItems = [
                 />
                         <p className={styles.p1}>The mic animating while the student speaks, the processing state, the AI's voice coming back while its words appear on screen; all of it needed to be felt, not specced. So, I built a system with a list of all the animations we could plug and play. Building it and using this system quickly let us confirm where latency was and wasn't a problem in a way no wireframe could.</p>
                     </div>
-                    <div className={styles.sub2section}>
-                        <h2 className={styles.sh2}>Automating the Process</h2>
-                        <p className={styles.p1}>Before any of this was a real product, the biggest question wasn't whether the pieces worked — it was whether the whole thing could be good enough to sit inside a real curriculum. That's a different bar. It needed to be robust enough to deploy, and the conversation needed to actually make you feel something. The only way to know was to build the entire experience end to end and go through it. Not in chunks, not in a demo — fully. That meant generating variants, testing interaction patterns, and validating whether what we'd built crossed the line from functional to something students would actually take seriously.</p>
-                    </div>
                 </div>
-<img data-zoom src="./assets/sc-elevenlabs-voice-design.png" className={`${styles.image} ${styles['image-dynamic']}`} />
-                <p className={styles.p1}>Voice design was a different kind of problem. We used ElevenLabs to test personas around scenarios and agents, using their <a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-design#prompting-guide" target="_blank" rel="noreferrer">prompting guide</a> — not just looking for a pleasant voice, but for emotional range. The AI needed to sound like a real person in a tense moment: a little defensive, a little hurt, direct when pushed, reflective when the student said something that landed. A slight mirroring quality — picking up the emotional register of what was just said. That took iteration. A voice that sounds natural in isolation often sounds flat when it has to carry ennui or frustration convincingly.</p>
             </div>
         </>
     },
@@ -212,14 +211,32 @@ const SpeechCoach: React.FC = () => {
             <div className={styles.projectSlideScroll}>
                 <div className={styles.conversationRow}>
                     <ConversationShowcase />
-                    <div className={styles.conversationSnippetRow}>
-                        <ConversationSnippet />
-                        <img
-                            data-zoom
-                            src="./assets/sc-progress-dashboard.png"
-                            alt="Progress dashboard"
-                            className={styles.conversationPlaceholder}
-                        />
+                </div>
+            </div>
+
+            {/* Slide 2b: Designing for AI */}
+            <div className={styles.projectSlideScroll} style={{ paddingTop: '110px' }}>
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: '2fr 1fr 1fr',
+                    gridTemplateRows: '1fr 1fr',
+                    gap: 10,
+                    width: 'calc(100% - 128px)',
+                    height: 'calc(100vh - 180px)',
+                    marginLeft: '64px',
+                    marginRight: '64px',
+                }}>
+                    <div style={{ gridColumn: '1', gridRow: '1 / 3', background: '#111', borderRadius: 8, border: '1px solid #222', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+                        <video src="./assets/sc-recording-feedback-v1.mov" style={{ width: '100%', height: '200%', objectFit: 'cover', objectPosition: 'bottom', display: 'block', flexShrink: 0, transform: 'translateY(-5%)' }} autoPlay muted loop playsInline />
+                    </div>
+                    <div style={{ gridColumn: '2', gridRow: '1', background: '#111', borderRadius: 8, border: '1px solid #222', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <video src="./assets/sc-recording-feedback-v2.mov" style={{ width: '160%', height: 'auto', display: 'block' }} autoPlay muted loop playsInline />
+                    </div>
+                    <div style={{ gridColumn: '3', gridRow: '1', background: '#111', borderRadius: 8, border: '1px solid #222', overflow: 'hidden' }}>
+                        <video src="./assets/microanim-v2.mp4" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} autoPlay muted loop playsInline />
+                    </div>
+                    <div style={{ gridColumn: '2 / 4', gridRow: '2', background: '#111', borderRadius: 8, border: '1px solid #222', overflow: 'hidden' }}>
+                        <video src="./assets/sc-recording-feedback-v3.mov" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} autoPlay muted loop playsInline />
                     </div>
                 </div>
             </div>

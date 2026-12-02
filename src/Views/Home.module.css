@@ -95,38 +95,23 @@
 
 /* Animation classes */
 .animateSection {
-  opacity: 0;
-}
-
-.animateItem {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-@keyframes heroFadeIn {
-  from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)); }
-  to   { opacity: 1; transform: translate(-50%, -50%); }
-}
-
-.animateSection {
-  animation: heroFadeIn 0.8s ease both 0.7s;
-}
-
-.pageLoaded .animateItem {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-/* Staggered animation delays */
-.animateDelay1 { transition-delay: 0.0s; }
-.animateDelay2 { transition-delay: 1.9s; }
-.animateDelay3 { transition-delay: 2.1s; }
-.animateDelay4 { transition-delay: 2.3s; }
-.animateDelay5 { transition-delay: 2.2s; }
-.animateDelay6 { transition-delay: 2.4s; }
-.animateDelay7 { transition-delay: 2.6s; }
-.animateDelay8 { transition-delay: 2.8s; }
+@keyframes heroItemIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Each delay class is self-contained — no class-toggle needed */
+.animateDelay1 { animation: heroItemIn 0.7s ease both 1.2s; }
+.animateDelay2 { animation: heroItemIn 0.7s ease both 1.4s; }
+.animateDelay3 { animation: heroItemIn 0.7s ease both 1.6s; }
+.animateDelay4 { animation: heroItemIn 0.7s ease both 1.8s; }
+.animateDelay5 { animation: heroItemIn 0.7s ease both 2.0s; }
+.animateDelay6 { animation: heroItemIn 0.7s ease both 2.2s; }
+.animateDelay7 { animation: heroItemIn 0.7s ease both 2.4s; }
+.animateDelay8 { animation: heroItemIn 0.7s ease both 2.6s; }
 
 /* Bento card stagger */
 @keyframes bentoFadeIn {
@@ -1028,6 +1013,32 @@ text-wrap: nowrap;
   transform: none;
   box-shadow: none;
   filter: grayscale(0.6);
+}
+
+.projectImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background-color: #111214;
+  border-radius: 4px;
+}
+
+.projectsGridSquare {
+  display: flex;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.projectCardSquare {
+  aspect-ratio: 1 / 1;
+  width: calc(50vh - 48px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.projectCardSquare .projectImageWrapper {
+  flex: 1;
+  aspect-ratio: unset;
 }
 
 .projectImageWrapper {
