@@ -517,14 +517,6 @@ useEffect(() => {
                   <span className={styles.projectTitle}>Ghost Stories</span>
                 </div>
               </a>
-              <a href="/miscellaneous" className={`${styles.projectCard} ${styles.projectCardSquare}`}>
-                <div className={styles.projectImageWrapper}>
-                  <div className={styles.projectImagePlaceholder} />
-                </div>
-                <div className={styles.projectBottom}>
-                  <span className={styles.projectTitle}>Miscellaneous</span>
-                </div>
-              </a>
             </div>
           </section>
         </div>

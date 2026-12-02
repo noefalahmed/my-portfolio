@@ -22,7 +22,6 @@ import UplandProject from './Views/Projects/UplandProject.tsx';
 import CimplLibrary from './Views/Projects/CimplLibrary.tsx';
 import CimplAccountsDashboardV2 from './Views/Projects/CimplAccountsDashboardV2.tsx';
 import CimplAccountsDashboardV3 from './Views/Projects/CimplAccountsDashboardV3.tsx';
-import Miscellaneous from './Views/Projects/Miscellaneous.tsx';
 import GhostStories from './Views/Projects/GhostStories.tsx';
 import CimplAccountsDashboardV4 from './Views/Projects/CimplAccountsDashboardV4.tsx';
 
@@ -55,7 +54,6 @@ function AppContent() {
         <Route path="/upland-v2" element={<div style={{ position: 'fixed', inset: 0 }}><CimplAccountsDashboardV2 /></div>} />
         <Route path="/upland-v3" element={<div style={{ position: 'fixed', inset: 0 }}><CimplAccountsDashboardV3 /></div>} />
         <Route path="/upland-v4" element={<div style={{ position: 'fixed', inset: 0 }}><CimplAccountsDashboardV4 /></div>} />
-        <Route path="/miscellaneous" element={<Miscellaneous />} />
         <Route path="/ghost-stories" element={<GhostStories />} />
       </Routes>
     </div>
