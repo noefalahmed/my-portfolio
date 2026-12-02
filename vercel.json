@@ -2,9 +2,5 @@
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],
-  "build": {
-    "env": {
-      "NODE_VERSION": "22.x"
-    }
-  }
+  "framework": null
 }
