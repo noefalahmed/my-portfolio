@@ -1,51 +1,12 @@
-import { useRef, useEffect } from 'react'
+import React from 'react'
 import styles from './Projects.module.css'
 import Header from '../../components/Header'
 import Accordion from '../../components/Accordion'
-import ConversationSnippet from '../../components/ConversationSnippet'
 import ConversationShowcase from '../../components/ConversationShowcase'
 import ArchitectureDiagram from '../../components/ArchitectureDiagram'
 import AsteriskDiagram from '../../components/AsteriskDiagram'
 import Footer from '../../components/Footer'
 import { ScenarioStackedCards } from './VoiceUX'
-
-const IpadVideoPlayer: React.FC<{ src: string }> = ({ src }) => {
-    const videoRef = useRef<HTMLVideoElement>(null)
-
-    useEffect(() => {
-        const video = videoRef.current
-        if (!video) return
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    video.play().catch(() => {})
-                } else {
-                    video.pause()
-                }
-            },
-            { threshold: 0.5 }
-        )
-
-        observer.observe(video)
-        return () => observer.disconnect()
-    }, [])
-
-    return (
-        <div className={styles.ipadShowcase}>
-            <div className={styles.ipadFrame}>
-                <video
-                    ref={videoRef}
-                    className={styles.ipadVideo}
-                    src={src}
-                    muted
-                    loop
-                    playsInline
-                />
-            </div>
-        </div>
-    )
-}
 
 const accordionItems = [
     {
